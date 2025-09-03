@@ -31,7 +31,6 @@ if(APPLE)
     )
     target_link_libraries(skia-window-contexts PRIVATE skia)
 elseif(WIN32)
-
     set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
         set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/win/x64/Debug)
@@ -45,15 +44,17 @@ elseif(WIN32)
         INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
     )
 
-    set(SKIA_WINDOW_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools/window)
+    # On Windows we have to keep a copy of the window context files.
+    # I couldn't figure out how to make it so they have SK_DIRECT3D defined.
     add_library(skia-window-contexts STATIC
-        ${SKIA_WINDOW_SOURCES}/win/D3D12WindowContext_win.cpp
-        ${SKIA_WINDOW_SOURCES}/win/D3DTestUtils.cpp
-        ${SKIA_WINDOW_SOURCES}/win/D3DTestUtils.h
-        ${SKIA_WINDOW_SOURCES}/win/WindowContextFactory_win.h
-        ${SKIA_WINDOW_SOURCES}/DisplayParams.h
-        ${SKIA_WINDOW_SOURCES}/WindowContext.cpp
-        ${SKIA_WINDOW_SOURCES}/WindowContext.h
+        source/win/D3DTestUtils.cpp
+        source/win/D3DTestUtils.h
+        source/win/D3D12WindowContext_win.cpp
+        source/win/WindowContextFactory_win.h
+        source/DisplayParams.h
+        source/WindowContext.cpp
+        source/WindowContext.h
     )
+    target_compile_definitions(skia-window-contexts PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
     target_link_libraries(skia-window-contexts PRIVATE skia)
 endif()
