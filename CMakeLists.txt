@@ -44,17 +44,18 @@ elseif(WIN32)
         INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
     )
 
-    # On Windows we have to keep a copy of the window context files.
-    # I couldn't figure out how to make it so they have SK_DIRECT3D defined.
+    # On Windows we have to keep our own copy of the D3D window context.
+    # I couldn't figure out how to make it so it has SK_DIRECT3D defined.
+    set(SKIA_TOOLS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools)
     add_library(skia-window-contexts STATIC
-        source/win/D3DTestUtils.cpp
-        source/win/D3DTestUtils.h
-        source/win/D3D12WindowContext_win.cpp
-        source/win/WindowContextFactory_win.h
-        source/DisplayParams.h
-        source/WindowContext.cpp
-        source/WindowContext.h
+        ${SKIA_TOOLS_DIR}/gpu/d3d/D3DTestUtils.cpp
+        ${SKIA_TOOLS_DIR}/gpu/d3d/D3DTestUtils.h
+        ${SKIA_TOOLS_DIR}/window/win/WindowContextFactory_win.h
+        ${SKIA_TOOLS_DIR}/window/DisplayParams.h
+        ${SKIA_TOOLS_DIR}/window/WindowContext.cpp
+        ${SKIA_TOOLS_DIR}/window/WindowContext.h
+        source/D3D12WindowContext_win.cpp
     )
-    target_compile_definitions(skia-window-contexts PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    target_compile_definitions(skia-window-contexts PRIVATE NOMINMAX)
     target_link_libraries(skia-window-contexts PRIVATE skia)
 endif()
