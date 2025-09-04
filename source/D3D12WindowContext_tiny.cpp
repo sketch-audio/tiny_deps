@@ -5,18 +5,25 @@
  * found in the LICENSE file.
  */
 
+
+
 #include "include/core/SkSurface.h"
 
-#define SK_DIRECT3D // Added. 
+#define SK_DIRECT3D // ...
 #include "include/gpu/ganesh/GrBackendSurface.h"
 #include "include/gpu/ganesh/GrDirectContext.h"
 #include "include/gpu/ganesh/GrTypes.h"
 #include "include/gpu/ganesh/d3d/GrD3DBackendContext.h"
 #include "include/gpu/ganesh/SkSurfaceGanesh.h"
-#include "tools/gpu/d3d/D3DTestUtils.h"
+
+//#include "tools/gpu/d3d/D3DTestUtils.h"
+#include "D3DTestUtils_tiny.h"
+
 #include "tools/window/DisplayParams.h"
 #include "tools/window/WindowContext.h"
-#include "tools/window/win/WindowContextFactory_win.h"
+
+//#include "tools/window/win/WindowContextFactory_win.h"
+#include "WindowContextFactory_tiny.h"
 
 #include <d3d12.h>
 #include <dxgi1_4.h>

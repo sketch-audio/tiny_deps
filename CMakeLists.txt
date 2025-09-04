@@ -40,7 +40,7 @@ elseif(WIN32)
 
     add_library(skia STATIC IMPORTED GLOBAL)
     set_target_properties(skia PROPERTIES
-        IMPORTED_LOCATION ${SKIA_LIB_DIR}/libskia.lib
+        IMPORTED_LOCATION ${SKIA_LIB_DIR}/skia.lib
         INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
     )
 
@@ -48,14 +48,13 @@ elseif(WIN32)
     # I couldn't figure out how to make it so it has SK_DIRECT3D defined.
     set(SKIA_TOOLS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools)
     add_library(skia-window-contexts STATIC
-        ${SKIA_TOOLS_DIR}/gpu/d3d/D3DTestUtils.cpp
-        ${SKIA_TOOLS_DIR}/gpu/d3d/D3DTestUtils.h
-        ${SKIA_TOOLS_DIR}/window/win/WindowContextFactory_win.h
-        ${SKIA_TOOLS_DIR}/window/DisplayParams.h
         ${SKIA_TOOLS_DIR}/window/WindowContext.cpp
-        ${SKIA_TOOLS_DIR}/window/WindowContext.h
-        source/D3D12WindowContext_win.cpp
+        source/D3DTestUtils_tiny.cpp
+        source/D3DTestUtils_tiny.h
+        source/D3D12WindowContext_tiny.cpp
+        source/WindowContextFactory_tiny.h
     )
     target_compile_definitions(skia-window-contexts PRIVATE NOMINMAX)
     target_link_libraries(skia-window-contexts PRIVATE skia)
+    target_include_directories(skia-window-contexts PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/source)
 endif()
