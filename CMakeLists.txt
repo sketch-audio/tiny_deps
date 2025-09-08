@@ -8,28 +8,51 @@ if(APPLE)
     enable_language(OBJC)
     enable_language(OBJCXX)
 
-    set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
-    set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/mac/lib)
+    if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
+        set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
+        set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/ios/arm64/lib)
 
-    add_library(skia STATIC IMPORTED GLOBAL)
-    set_target_properties(skia PROPERTIES
-        IMPORTED_LOCATION ${SKIA_LIB_DIR}/libskia.a
-        INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
-    )
+        add_library(skia STATIC IMPORTED GLOBAL)
+        set_target_properties(skia PROPERTIES
+            IMPORTED_LOCATION ${SKIA_LIB_DIR}/libskia.a
+            INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+        )
 
-    set(SKIA_WINDOW_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools/window)
-    add_library(skia-window-contexts STATIC
-        ${SKIA_WINDOW_SOURCES}/mac/GaneshMetalWindowContext_mac.h
-        ${SKIA_WINDOW_SOURCES}/mac/GaneshMetalWindowContext_mac.mm
-        ${SKIA_WINDOW_SOURCES}/mac/MacWindowGLUtils.h
-        ${SKIA_WINDOW_SOURCES}/mac/MacWindowInfo.h
-        ${SKIA_WINDOW_SOURCES}/DisplayParams.h
-        ${SKIA_WINDOW_SOURCES}/MetalWindowContext.h
-        ${SKIA_WINDOW_SOURCES}/MetalWindowContext.mm
-        ${SKIA_WINDOW_SOURCES}/WindowContext.cpp
-        ${SKIA_WINDOW_SOURCES}/WindowContext.h
-    )
-    target_link_libraries(skia-window-contexts PRIVATE skia)
+        set(SKIA_WINDOW_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools/window)
+        add_library(skia-window-contexts STATIC
+            ${SKIA_WINDOW_SOURCES}/ios/MetalWindowContext_ios.mm
+            ${SKIA_WINDOW_SOURCES}/ios/WindowContextFactory_ios.h
+            ${SKIA_WINDOW_SOURCES}/DisplayParams.h
+            ${SKIA_WINDOW_SOURCES}/MetalWindowContext.h
+            ${SKIA_WINDOW_SOURCES}/MetalWindowContext.mm
+            ${SKIA_WINDOW_SOURCES}/WindowContext.cpp
+            ${SKIA_WINDOW_SOURCES}/WindowContext.h
+        )
+        target_link_libraries(skia-window-contexts PRIVATE skia)
+    else()
+        set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
+        set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/mac/lib)
+
+        add_library(skia STATIC IMPORTED GLOBAL)
+        set_target_properties(skia PROPERTIES
+            IMPORTED_LOCATION ${SKIA_LIB_DIR}/libskia.a
+            INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+        )
+
+        set(SKIA_WINDOW_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools/window)
+        add_library(skia-window-contexts STATIC
+            ${SKIA_WINDOW_SOURCES}/mac/GaneshMetalWindowContext_mac.h
+            ${SKIA_WINDOW_SOURCES}/mac/GaneshMetalWindowContext_mac.mm
+            ${SKIA_WINDOW_SOURCES}/mac/MacWindowGLUtils.h
+            ${SKIA_WINDOW_SOURCES}/mac/MacWindowInfo.h
+            ${SKIA_WINDOW_SOURCES}/DisplayParams.h
+            ${SKIA_WINDOW_SOURCES}/MetalWindowContext.h
+            ${SKIA_WINDOW_SOURCES}/MetalWindowContext.mm
+            ${SKIA_WINDOW_SOURCES}/WindowContext.cpp
+            ${SKIA_WINDOW_SOURCES}/WindowContext.h
+        )
+        target_link_libraries(skia-window-contexts PRIVATE skia)
+    endif()    
 elseif(WIN32)
     set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
