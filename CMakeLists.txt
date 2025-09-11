@@ -10,7 +10,7 @@ if(APPLE)
 
     if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
         set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
-        set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/ios/arm64/lib)
+        set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/ios/lib/arm64)
 
         add_library(skia STATIC IMPORTED GLOBAL)
         set_target_properties(skia PROPERTIES
