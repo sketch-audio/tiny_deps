@@ -61,6 +61,7 @@ bool MetalWindowContext_ios::onInitializeContext() {
 
     CGRect frameRect = [fView frame];
     fMetalView = [[MetalView alloc] initWithFrame:frameRect];
+    fMetalView.multipleTouchEnabled = YES;
     [fView addSubview:fMetalView];
 
     fMetalLayer = (CAMetalLayer*)fMetalView.layer;
