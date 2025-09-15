@@ -17,19 +17,6 @@ if(APPLE)
             IMPORTED_LOCATION ${SKIA_LIB_DIR}/libskia.a
             INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
         )
-
-        set(SKIA_WINDOW_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools/window)
-        add_library(skia-window-contexts STATIC
-            ${CMAKE_CURRENT_SOURCE_DIR}/source/ios/MetalWindowContext_ios.mm
-            ${CMAKE_CURRENT_SOURCE_DIR}/source/ios/WindowContextFactory_ios.h
-            ${SKIA_WINDOW_SOURCES}/DisplayParams.h
-            ${SKIA_WINDOW_SOURCES}/MetalWindowContext.h
-            ${SKIA_WINDOW_SOURCES}/MetalWindowContext.mm
-            ${SKIA_WINDOW_SOURCES}/WindowContext.cpp
-            ${SKIA_WINDOW_SOURCES}/WindowContext.h
-        )
-        target_link_libraries(skia-window-contexts PRIVATE skia)
-        target_include_directories(skia-window-contexts PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/source)
     else()
         set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
         set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/mac/lib)
@@ -39,20 +26,6 @@ if(APPLE)
             IMPORTED_LOCATION ${SKIA_LIB_DIR}/libskia.a
             INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
         )
-
-        set(SKIA_WINDOW_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools/window)
-        add_library(skia-window-contexts STATIC
-            ${SKIA_WINDOW_SOURCES}/mac/GaneshMetalWindowContext_mac.h
-            ${SKIA_WINDOW_SOURCES}/mac/GaneshMetalWindowContext_mac.mm
-            ${SKIA_WINDOW_SOURCES}/mac/MacWindowGLUtils.h
-            ${SKIA_WINDOW_SOURCES}/mac/MacWindowInfo.h
-            ${SKIA_WINDOW_SOURCES}/DisplayParams.h
-            ${SKIA_WINDOW_SOURCES}/MetalWindowContext.h
-            ${SKIA_WINDOW_SOURCES}/MetalWindowContext.mm
-            ${SKIA_WINDOW_SOURCES}/WindowContext.cpp
-            ${SKIA_WINDOW_SOURCES}/WindowContext.h
-        )
-        target_link_libraries(skia-window-contexts PRIVATE skia)
     endif()    
 elseif(WIN32)
     set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)

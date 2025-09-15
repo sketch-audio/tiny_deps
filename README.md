@@ -9,8 +9,7 @@ Requirements:
 ## macOS
 1. `./download-skia.sh`
 2. `./build-skia-macos.sh` (builds universal binaries)
-3. Check everything with `cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug` and `cmake --build build`
-4. From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
+3. From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
 
 ### For iOS
 1. `./build-skia-ios.sh arm64` (TODO: - check simulator?)
