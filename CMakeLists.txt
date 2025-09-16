@@ -40,18 +40,4 @@ elseif(WIN32)
         IMPORTED_LOCATION ${SKIA_LIB_DIR}/skia.lib
         INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
     )
-
-    # On Windows we have to keep our own copy of the D3D window context.
-    # I couldn't figure out how to make it so it has SK_DIRECT3D defined.
-    set(SKIA_TOOLS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia/tools)
-    add_library(skia-window-contexts STATIC
-        ${SKIA_TOOLS_DIR}/window/WindowContext.cpp
-        source/D3DTestUtils_tiny.cpp
-        source/D3DTestUtils_tiny.h
-        source/D3D12WindowContext_tiny.cpp
-        source/WindowContextFactory_tiny.h
-    )
-    target_compile_definitions(skia-window-contexts PRIVATE NOMINMAX)
-    target_link_libraries(skia-window-contexts PRIVATE skia)
-    target_include_directories(skia-window-contexts PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/source)
 endif()

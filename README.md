@@ -17,5 +17,4 @@ Requirements:
 ## Windows
 1. From Git Bash `./download-skia.sh`
 2. From Git Bash `./build-skia-win.sh Debug|Release x64|Win32`
-3. Check everything with `cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug` and `cmake --build build`
-4. From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
+3. From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
