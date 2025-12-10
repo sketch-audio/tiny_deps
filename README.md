@@ -8,7 +8,7 @@ Requirements:
 
 ## macOS
 1. `./download-skia.sh`
-2. `./build-skia-macos.sh` (builds universal binaries)
+2. `./build-skia-mac.sh` (builds universal binaries)
 3. From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
 
 ### For iOS
