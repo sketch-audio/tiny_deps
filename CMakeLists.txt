@@ -8,25 +8,22 @@ if(APPLE)
     enable_language(OBJC)
     enable_language(OBJCXX)
 
+    set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
     if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
-        set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
         set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/ios/lib/arm64)
-
-        add_library(skia STATIC IMPORTED GLOBAL)
-        set_target_properties(skia PROPERTIES
-            IMPORTED_LOCATION ${SKIA_LIB_DIR}/libskia.a
-            INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
-        )
     else()
-        set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
         set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/mac/lib)
+    endif()
 
-        add_library(skia STATIC IMPORTED GLOBAL)
-        set_target_properties(skia PROPERTIES
-            IMPORTED_LOCATION ${SKIA_LIB_DIR}/libskia.a
-            INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
-        )
-    endif()    
+    set(PATHOPS_LIB "libpathops.a")
+    set(SKIA_LIB "libskia.a")
+    set(SKOTTIE_LIB "libskottie.a")
+    set(SKPARAGRAPH_LIB "libskparagraph.a")
+    set(SKSG_LIB "libsksg.a")
+    set(SKSHAPER_LIB "libskshaper.a")
+    set(SKUNICODE_CORE_LIB "libskunicode_core.a")
+    set(SKUNICODE_ICU_LIB "libskunicode_icu.a")
+    set(SVG_LIB "libsvg.a")
 elseif(WIN32)
     set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
@@ -35,9 +32,73 @@ elseif(WIN32)
         set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/win/x64/Release)
     endif()
 
-    add_library(skia STATIC IMPORTED GLOBAL)
-    set_target_properties(skia PROPERTIES
-        IMPORTED_LOCATION ${SKIA_LIB_DIR}/skia.lib
-        INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
-    )
+    set(PATHOPS_LIB "pathops.lib")
+    set(SKIA_LIB "skia.lib")
+    set(SKOTTIE_LIB "skottie.lib")
+    set(SKPARAGRAPH_LIB "skparagraph.lib")
+    set(SKSG_LIB "sksg.lib")
+    set(SKSHAPER_LIB "skshaper.lib")
+    set(SKUNICODE_CORE_LIB "skunicode_core.lib")
+    set(SKUNICODE_ICU_LIB "skunicode_icu.lib")
+    set(SVG_LIB "svg.lib")
 endif()
+
+add_library(skia STATIC IMPORTED GLOBAL)
+set_target_properties(skia PROPERTIES
+    IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKIA_LIB}
+    INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+)
+
+add_library(skia_svg STATIC IMPORTED GLOBAL)
+set_target_properties(skia_svg PROPERTIES
+    IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SVG_LIB}
+    INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+)
+
+# ---
+add_library(pathops STATIC IMPORTED GLOBAL)
+set_target_properties(pathops PROPERTIES
+    IMPORTED_LOCATION ${SKIA_LIB_DIR}/${PATHOPS_LIB}
+    INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+)
+
+# add_library(skottie STATIC IMPORTED GLOBAL)
+# set_target_properties(skottie PROPERTIES
+#     IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKOTTIE_LIB}
+#     INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+# )
+
+# add_library(skparagraph STATIC IMPORTED GLOBAL)
+# set_target_properties(skparagraph PROPERTIES
+#     IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKPARAGRAPH_LIB}
+#     INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+# )
+
+# add_library(sksg STATIC IMPORTED GLOBAL)
+# set_target_properties(sksg PROPERTIES
+#     IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKSG_LIB}
+#     INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+# )
+
+add_library(skshaper STATIC IMPORTED GLOBAL)
+set_target_properties(skshaper PROPERTIES
+    IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKSHAPER_LIB}
+    INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+)
+
+add_library(skunicode_core STATIC IMPORTED GLOBAL)
+set_target_properties(skunicode_core PROPERTIES
+    IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKUNICODE_CORE_LIB}
+    INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+)
+
+add_library(skunicode_icu STATIC IMPORTED GLOBAL)
+set_target_properties(skunicode_icu PROPERTIES
+    IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKUNICODE_ICU_LIB}
+    INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+)
+#---
+
+target_link_libraries(skia INTERFACE pathops)
+target_link_libraries(skia_svg INTERFACE skshaper)
+target_link_libraries(skshaper INTERFACE skunicode_core skunicode_icu)
