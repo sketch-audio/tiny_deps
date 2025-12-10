@@ -30,6 +30,7 @@ LIBS=(
   "skunicode_icu.lib"
   "skunicode_core.lib"
   "svg.lib"
+  "pathops.lib"
 )
 
 ICU_DATA="icudtl.dat"

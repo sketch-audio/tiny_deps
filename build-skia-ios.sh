@@ -28,6 +28,7 @@ LIBS=(
   "libskunicode_core.a"
   "libskunicode_icu.a"
   "libsvg.a"
+  "libpathops.a"
 )
 
 setup_depot_tools() {
