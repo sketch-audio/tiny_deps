@@ -22,7 +22,7 @@ if(APPLE)
     set(SKSG_LIB "libsksg.a")
     set(SKSHAPER_LIB "libskshaper.a")
     set(SKUNICODE_CORE_LIB "libskunicode_core.a")
-    set(SKUNICODE_ICU_LIB "libskunicode_icu.a")
+    set(SKUNICODE_LIB "libskunicode_libgrapheme.a")
     set(SVG_LIB "libsvg.a")
 elseif(WIN32)
     set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
@@ -39,7 +39,7 @@ elseif(WIN32)
     set(SKSG_LIB "sksg.lib")
     set(SKSHAPER_LIB "skshaper.lib")
     set(SKUNICODE_CORE_LIB "skunicode_core.lib")
-    set(SKUNICODE_ICU_LIB "skunicode_icu.lib")
+    set(SKUNICODE_LIB "skunicode_libgrapheme.lib")
     set(SVG_LIB "svg.lib")
 endif()
 
@@ -92,13 +92,14 @@ set_target_properties(skunicode_core PROPERTIES
     INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
 )
 
-add_library(skunicode_icu STATIC IMPORTED GLOBAL)
-set_target_properties(skunicode_icu PROPERTIES
-    IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKUNICODE_ICU_LIB}
+# We are using libgrapheme instead of icu.
+add_library(skunicode_libgrapheme STATIC IMPORTED GLOBAL)
+set_target_properties(skunicode_libgrapheme PROPERTIES
+    IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKUNICODE_LIB}
     INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
 )
 #---
 
 target_link_libraries(skia INTERFACE pathops)
 target_link_libraries(skia_svg INTERFACE skshaper)
-target_link_libraries(skshaper INTERFACE skunicode_core skunicode_icu)
+target_link_libraries(skshaper INTERFACE skunicode_core skunicode_libgrapheme)

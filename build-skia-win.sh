@@ -27,8 +27,8 @@ LIBS=(
   "sksg.lib"
   "skshaper.lib"
   "skparagraph.lib"
-  "skunicode_icu.lib"
   "skunicode_core.lib"
+  "skunicode_libgrapheme.lib"
   "svg.lib"
   "pathops.lib"
 )
@@ -89,7 +89,8 @@ generate_build_files() {
     skia_use_xps = false
     skia_use_dng_sdk = false
     skia_use_expat = true
-    skia_use_icu = true
+    skia_use_icu = false
+    skia_use_libgrapheme = true
     skia_use_gl = false 
     skia_use_dawn = false
     skia_use_direct3d = true

@@ -26,7 +26,7 @@ LIBS=(
   "libskshaper.a"
   "libskparagraph.a"
   "libskunicode_core.a"
-  "libskunicode_icu.a"
+  "libskunicode_libgrapheme.a"
   "libsvg.a"
   "libpathops.a"
 )
@@ -72,7 +72,8 @@ generate_build_files() {
     skia_use_dng_sdk = false
     skia_use_expat = true
     skia_use_metal = true
-    skia_use_icu = true
+    skia_use_icu = false
+    skia_use_libgrapheme = true
     skia_enable_svg = true
     skia_enable_skottie = true
     skia_enable_pdf = false
