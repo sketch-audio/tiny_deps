@@ -1,20 +1,42 @@
 # tiny_deps
-Contains scripts (adapted from iPlug2) for building Skia.
+Contains scripts for setting up your development environment for tinyplug.
+
+- Downloads and sets up the various plug-in format SDKs.
+    - AAX SDK
+    - AudioUnitSDK (v2)
+    - CLAP SDK (clap and clap-helpers)
+    - VST3 SDK
+- Downloads and builds Skia (build scripts adapted from iPlug2).
 
 Requirements:
+- Git Bash (Windows)
 - Python 3
 - Ninja
 - LLVM in `C:\Program Files\` (Windows)
 
-## macOS
+## All platforms
+- Download and set up the plug-in SDKs with `./setup.sh`. (Use Git Bash on Windows.)
+- Download and build Skia (see platform instructions).
+- From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
+
+## Building Skia
+
+### macOS
 1. `./download-skia.sh`
 2. `./build-skia-mac.sh` (builds universal binaries)
-3. From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
 
-### For iOS
-1. `./build-skia-ios.sh arm64` (TODO: - check simulator?)
+### iOS
+1. `./download-skia.sh`
+2. `./build-skia-ios.sh arm64`
 
-## Windows
+### Windows
 1. From Git Bash `./download-skia.sh`
 2. From Git Bash `./build-skia-win.sh Debug|Release x64|Win32`
-3. From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
+
+## Licensing
+You are responsible for complying with the licenses of the respective SDKs.
+- AAX SDK: https://developer.avid.com/aax/
+- AudioUnitSDK: https://github.com/apple/AudioUnitSDK
+- CLAP: https://github.com/free-audio/clap
+- Skia: https://github.com/google/skia
+- VST3 SDK: https://github.com/steinbergmedia/vst3sdk
