@@ -9,18 +9,16 @@ function(setup_aaxsdk)
     add_library(${AAX_PREBUILT_TARGET} STATIC IMPORTED GLOBAL)
 
     if(APPLE)
-        set(AAX_LIB_NAME_DEBUG "libAAXLibrary.a")
-        set(AAX_LIB_NAME_RELEASE "libAAXLibrary.a")
+        set(AAX_LIB_NAME "libAAXLibrary.a")
     elseif(WIN32)
-        set(AAX_LIB_NAME_DEBUG "AAXLibrary.lib")
-        set(AAX_LIB_NAME_RELEASE "AAXLibrary.lib")
+        set(AAX_LIB_NAME "AAXLibrary.lib")
     endif()
 
     set_target_properties(${AAX_PREBUILT_TARGET} PROPERTIES
-        IMPORTED_LOCATION_DEBUG ${AAX_PREBUILT_DIR}/Debug/${AAX_LIB_NAME_DEBUG}
-        IMPORTED_LOCATION_RELEASE ${AAX_PREBUILT_DIR}/Release/${AAX_LIB_NAME_RELEASE}
-        IMPORTED_LOCATION_MINSIZEREL ${AAX_PREBUILT_DIR}/Release/${AAX_LIB_NAME_RELEASE}
-        IMPORTED_LOCATION_RELWITHDEBINFO ${AAX_PREBUILT_DIR}/Release/${AAX_LIB_NAME_RELEASE}
+        IMPORTED_LOCATION_DEBUG ${AAX_PREBUILT_DIR}/Debug/${AAX_LIB_NAME}
+        IMPORTED_LOCATION_RELEASE ${AAX_PREBUILT_DIR}/Release/${AAX_LIB_NAME}
+        IMPORTED_LOCATION_MINSIZEREL ${AAX_PREBUILT_DIR}/Release/${AAX_LIB_NAME}
+        IMPORTED_LOCATION_RELWITHDEBINFO ${AAX_PREBUILT_DIR}/Release/${AAX_LIB_NAME}
     )
 
     # AAX SDK pass-through target
@@ -42,7 +40,7 @@ function(setup_aaxsdk)
     add_library(tiny::aaxsdk ALIAS ${AAX_SDK_TARGET})
 endfunction()
 
-function(add_aax_exports_source target)
+function(tiny_add_aax_main target)
     set(AAX_SDK_ROOT ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../third_party/aax-sdk)
     target_sources(${target} PRIVATE ${AAX_SDK_ROOT}/Interfaces/AAX_Exports.cpp)
 endfunction()

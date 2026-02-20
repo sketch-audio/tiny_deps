@@ -5,11 +5,13 @@ function(setup_ausdk)
         set(AU_SDK_PREBUILT_TARGET ausdk_prebuilt)
         add_library(${AU_SDK_PREBUILT_TARGET} STATIC IMPORTED GLOBAL)
 
+        set(AU_LIB_NAME "libAudioUnitSDK.a")
+
         set_target_properties(${AU_SDK_PREBUILT_TARGET} PROPERTIES
-            IMPORTED_LOCATION_DEBUG ${AU_SDK_PREBUILT_DIR}/Debug/libAudioUnitSDK.a
-            IMPORTED_LOCATION_RELEASE ${AU_SDK_PREBUILT_DIR}/Release/libAudioUnitSDK.a
-            IMPORTED_LOCATION_MINSIZEREL ${AU_SDK_PREBUILT_DIR}/Release/libAudioUnitSDK.a
-            IMPORTED_LOCATION_RELWITHDEBINFO ${AU_SDK_PREBUILT_DIR}/Release/libAudioUnitSDK.a
+            IMPORTED_LOCATION_DEBUG ${AU_SDK_PREBUILT_DIR}/Debug/${AU_LIB_NAME}
+            IMPORTED_LOCATION_RELEASE ${AU_SDK_PREBUILT_DIR}/Release/${AU_LIB_NAME}
+            IMPORTED_LOCATION_MINSIZEREL ${AU_SDK_PREBUILT_DIR}/Release/${AU_LIB_NAME}
+            IMPORTED_LOCATION_RELWITHDEBINFO ${AU_SDK_PREBUILT_DIR}/Release/${AU_LIB_NAME}
         )
 
         # Audio Unit SDK pass-through target

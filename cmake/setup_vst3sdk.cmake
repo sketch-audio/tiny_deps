@@ -26,7 +26,7 @@ function(setup_vst3sdk)
     add_library(tiny::vst3sdk ALIAS ${VST3_SDK_TARGET})
 endfunction()
 
-function(add_vst3_main_source target)
+function(tiny_add_vst3_main target)
     set(VST3_SDK_ROOT ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../third_party/vst3sdk)
     if(APPLE)
         target_sources(${target} PRIVATE ${VST3_SDK_ROOT}/public.sdk/source/main/macmain.cpp)
