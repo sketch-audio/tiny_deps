@@ -1,4 +1,8 @@
 function(setup_aaxsdk)
+    if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
+        return()
+    endif()
+    
     # AAX SDK prebuilt target
     set(AAX_PREBUILT_DIR ${CMAKE_CURRENT_SOURCE_DIR}/prebuilt/aax-sdk/Libs/AAXLibrary)
     set(AAX_PREBUILT_TARGET aaxsdk_prebuilt)

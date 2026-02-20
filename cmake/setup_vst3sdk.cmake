@@ -1,4 +1,8 @@
 function(setup_vst3sdk)
+    if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
+        return()
+    endif()
+
     set(VST3_SDK_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/third_party/vst3sdk)
 
     set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE INTERNAL "")

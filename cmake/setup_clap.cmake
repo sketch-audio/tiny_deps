@@ -1,4 +1,8 @@
 function(setup_clap)
+    if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
+        return()
+    endif()
+
     set(CLAP_SDK_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/third_party/clap)
     set(CLAP_SDK_TARGET clap)
     add_library(${CLAP_SDK_TARGET} INTERFACE)
