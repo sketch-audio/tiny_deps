@@ -39,7 +39,8 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     MOVE_PDB=false
 elif [[ "$OSTYPE" == "msys"* || "$OSTYPE" == "cygwin"* ]]; then
     GENERATOR="Visual Studio 17 2022"
-    CMAKE_ARGS=""
+    MSVC_RUNTIME="MultiThreaded\$<\$<CONFIG:Debug>:Debug>" # Make sure we force the appropriate static CRT.
+    CMAKE_ARGS="-DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=$MSVC_RUNTIME"
     LIB_PREFIX=""
     LIB_SUFFIX=".lib"
     MOVE_PDB=true
