@@ -33,7 +33,7 @@ fi
 # --- Build the AAX SDK ---
 if [[ "$OSTYPE" == "darwin"* ]]; then
     GENERATOR="Xcode"
-    CMAKE_ARGS="-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
+    CMAKE_ARGS="-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0"
     LIB_PREFIX="lib"
     LIB_SUFFIX=".a"
     MOVE_PDB=false
