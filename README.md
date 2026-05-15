@@ -2,7 +2,7 @@
 Contains scripts for setting up your development environment for tinyplug.
 
 - Downloads and sets up the various plug-in format SDKs.
-    - AAX SDK
+    - AAX SDK (opt-in)
     - AudioUnitSDK (v2)
     - CLAP SDK (clap and clap-helpers)
     - VST3 SDK
@@ -16,6 +16,7 @@ Requirements:
 
 ## All platforms
 - Download and set up the plug-in SDKs with `./setup.sh`. (Use Git Bash on Windows.)
+    - To include the AAX SDK, pass `--include-aax`.
 - Download and build Skia (see platform instructions).
 - From tinyplug, set `-DTINY_DEPS_PATH=path/to/here` when setting up the build.
 

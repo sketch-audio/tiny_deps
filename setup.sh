@@ -1,6 +1,19 @@
 #!/usr/bin/env bash
 set -e
 
+INCLUDE_AAX=false
+for arg in "$@"; do
+    case "$arg" in
+        --include-aax)
+            INCLUDE_AAX=true
+            ;;
+        *)
+            echo "Unknown argument: $arg" >&2
+            exit 1
+            ;;
+    esac
+done
+
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 THIRD_PARTY_DIR="$HERE/third_party"
 PREBUILT_DIR="$HERE/prebuilt"
@@ -13,56 +26,60 @@ CLAP_SDK_VERSION="1.2.7"
 VST3_SDK_TAG="v3.8.0_build_66"
 
 # --- Download AAX SDK ---
-AAX_SDK_VERSION_SUFFIX=$(echo "$AAX_SDK_VERSION" | tr '.' '-')
-AAX_ZIP_NAME="aax-sdk-$AAX_SDK_VERSION_SUFFIX"
-AAX_SDK_URL="https://cdn.avid.com/aax-toolkit/$AAX_ZIP_NAME.zip"
-AAX_SDK_DIR="$THIRD_PARTY_DIR/aax-sdk"
+if [ "$INCLUDE_AAX" = true ]; then
+    AAX_SDK_VERSION_SUFFIX=$(echo "$AAX_SDK_VERSION" | tr '.' '-')
+    AAX_ZIP_NAME="aax-sdk-$AAX_SDK_VERSION_SUFFIX"
+    AAX_SDK_URL="https://cdn.avid.com/aax-toolkit/$AAX_ZIP_NAME.zip"
+    AAX_SDK_DIR="$THIRD_PARTY_DIR/aax-sdk"
 
-if [ -d "$AAX_SDK_DIR" ]; then
-    echo "-- Directory '$AAX_SDK_DIR' already exists. Skipping."
-else
-    echo "-- Downloading AAX SDK version $AAX_SDK_VERSION..."
-    TMP_ZIP="$THIRD_PARTY_DIR/$AAX_ZIP_NAME.zip"
-    curl -L -o "$TMP_ZIP" "$AAX_SDK_URL"
-    unzip -q "$TMP_ZIP" -d "$THIRD_PARTY_DIR"
-    rm "$TMP_ZIP"
-    rm -rf "$AAX_SDK_DIR"
-    mv "$THIRD_PARTY_DIR/$AAX_ZIP_NAME" "$AAX_SDK_DIR"
-fi
+    if [ -d "$AAX_SDK_DIR" ]; then
+        echo "-- Directory '$AAX_SDK_DIR' already exists. Skipping."
+    else
+        echo "-- Downloading AAX SDK version $AAX_SDK_VERSION..."
+        TMP_ZIP="$THIRD_PARTY_DIR/$AAX_ZIP_NAME.zip"
+        curl -L -o "$TMP_ZIP" "$AAX_SDK_URL"
+        unzip -q "$TMP_ZIP" -d "$THIRD_PARTY_DIR"
+        rm "$TMP_ZIP"
+        rm -rf "$AAX_SDK_DIR"
+        mv "$THIRD_PARTY_DIR/$AAX_ZIP_NAME" "$AAX_SDK_DIR"
+    fi
 
-# --- Build the AAX SDK ---
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    GENERATOR="Xcode"
-    CMAKE_ARGS="-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0"
-    LIB_PREFIX="lib"
-    LIB_SUFFIX=".a"
-    MOVE_PDB=false
-elif [[ "$OSTYPE" == "msys"* || "$OSTYPE" == "cygwin"* ]]; then
-    GENERATOR="Visual Studio 17 2022"
-    MSVC_RUNTIME="MultiThreaded\$<\$<CONFIG:Debug>:Debug>" # Make sure we force the appropriate static CRT.
-    CMAKE_ARGS="-DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=$MSVC_RUNTIME"
-    LIB_PREFIX=""
-    LIB_SUFFIX=".lib"
-    MOVE_PDB=true
+    # --- Build the AAX SDK ---
+    if [[ "$OSTYPE" == "darwin"* ]]; then
+        GENERATOR="Xcode"
+        CMAKE_ARGS="-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0"
+        LIB_PREFIX="lib"
+        LIB_SUFFIX=".a"
+        MOVE_PDB=false
+    elif [[ "$OSTYPE" == "msys"* || "$OSTYPE" == "cygwin"* ]]; then
+        GENERATOR="Visual Studio 17 2022"
+        MSVC_RUNTIME="MultiThreaded\$<\$<CONFIG:Debug>:Debug>" # Make sure we force the appropriate static CRT.
+        CMAKE_ARGS="-DCMAKE_POLICY_DEFAULT_CMP0091=NEW -DCMAKE_MSVC_RUNTIME_LIBRARY=$MSVC_RUNTIME"
+        LIB_PREFIX=""
+        LIB_SUFFIX=".lib"
+        MOVE_PDB=true
+    else
+        echo "Unsupported OS: $OSTYPE"
+        exit 1
+    fi
+    echo "-- Building AAX SDK..."
+    cd "$AAX_SDK_DIR"
+    rm -rf build
+    cmake -S . -B build -G "$GENERATOR" --preset=aaxlibrary $CMAKE_ARGS
+    cmake --build build --config Debug
+    cmake --build build --config Release
+    PREBUILT_AAX_DIR="$PREBUILT_DIR/aax-sdk/Libs/AAXLibrary"
+    mkdir -p "$PREBUILT_AAX_DIR/Debug"
+    mkdir -p "$PREBUILT_AAX_DIR/Release"
+    cp build/Libs/AAXLibrary/Debug/"$LIB_PREFIX"AAXLibrary"$LIB_SUFFIX" "$PREBUILT_AAX_DIR/Debug/"
+    if [ "$MOVE_PDB" = true ]; then
+        cp build/Libs/AAXLibrary/Debug/*.pdb "$PREBUILT_AAX_DIR/Debug/"
+    fi
+    cp build/Libs/AAXLibrary/Release/"$LIB_PREFIX"AAXLibrary"$LIB_SUFFIX" "$PREBUILT_AAX_DIR/Release/"
+    cd "$HERE"
 else
-    echo "Unsupported OS: $OSTYPE"
-    exit 1
+    echo "-- Skipping AAX SDK (pass --include-aax to include it)."
 fi
-echo "-- Building AAX SDK..."
-cd "$AAX_SDK_DIR"
-rm -rf build
-cmake -S . -B build -G "$GENERATOR" --preset=aaxlibrary $CMAKE_ARGS
-cmake --build build --config Debug
-cmake --build build --config Release
-PREBUILT_AAX_DIR="$PREBUILT_DIR/aax-sdk/Libs/AAXLibrary"
-mkdir -p "$PREBUILT_AAX_DIR/Debug"
-mkdir -p "$PREBUILT_AAX_DIR/Release"
-cp build/Libs/AAXLibrary/Debug/"$LIB_PREFIX"AAXLibrary"$LIB_SUFFIX" "$PREBUILT_AAX_DIR/Debug/"
-if [ "$MOVE_PDB" = true ]; then
-    cp build/Libs/AAXLibrary/Debug/*.pdb "$PREBUILT_AAX_DIR/Debug/"
-fi
-cp build/Libs/AAXLibrary/Release/"$LIB_PREFIX"AAXLibrary"$LIB_SUFFIX" "$PREBUILT_AAX_DIR/Release/"
-cd "$HERE"
 
 # --- Download AU SDK (Mac Only) ---
 AU_SDK_DIR="$THIRD_PARTY_DIR/AudioUnitSDK"
