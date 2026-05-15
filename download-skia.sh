@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# Adapted from iPlug 2 (https://github.com/iPlug2/iPlug2).
+# Modified by Ryan Robinson for tiny_deps. This is not the original software.
+# Original license: iPlug 2 (zlib-style), see THIRD_PARTY_LICENSES.md.
+
 set -e
 
 SKIA_REPO="https://github.com/google/skia.git"

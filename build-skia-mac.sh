@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# Script for building Skia on macOS, from iPlug2
-# See: https://github.com/iPlug2/iPlug2
+# Adapted from iPlug 2 (https://github.com/iPlug2/iPlug2).
+# Modified by Ryan Robinson for tiny_deps. This is not the original software.
+# Original license: iPlug 2 (zlib-style), see THIRD_PARTY_LICENSES.md.
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" # GPT
 BUILD_DIR="$HERE/build"
 SRC_DIR="$BUILD_DIR/src"

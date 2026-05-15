@@ -40,3 +40,5 @@ You are responsible for complying with the licenses of the respective SDKs.
 - CLAP: https://github.com/free-audio/clap
 - Skia: https://github.com/google/skia
 - VST3 SDK: https://github.com/steinbergmedia/vst3sdk
+
+Skia build scripts adapted from iPlug 2 (https://github.com/iPlug2/iPlug2). See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the full iPlug 2 license notice.
