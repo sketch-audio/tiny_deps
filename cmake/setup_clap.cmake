@@ -1,5 +1,5 @@
 function(setup_clap)
-    if (CMAKE_SYSTEM_NAME STREQUAL "iOS")
+    if (CMAKE_SYSTEM_NAME STREQUAL "iOS" OR EMSCRIPTEN)
         return()
     endif()
 
