@@ -89,7 +89,7 @@ generate_build_files() {
     skia_use_angle = false
     skia_use_vulkan = false
     skia_use_metal = false
-    extra_cflags = [\"-pthread\", \"-msimd128\"]
+    extra_cflags = [\"-pthread\", \"-msimd128\", \"-sSUPPORT_LONGJMP=wasm\"] # longjmp as wasm EH, as tinyplug links -fwasm-exceptions.
     extra_cflags_c = [\"-Wno-error\"]
     extra_ldflags = [\"-sNODERAWFS=1\", \"-sEXIT_RUNTIME=1\", \"-sALLOW_MEMORY_GROWTH=1\"] # Build-time generators (libgrapheme) run under Node and read real files.
   "
