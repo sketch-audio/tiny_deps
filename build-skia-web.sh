@@ -1,7 +1,15 @@
 #!/bin/bash
 
-# Skia for wasm32 (tinyplug's web format): CPU raster only, built for shared memory (-pthread).
-# Uses the pinned emsdk below for Skia and, through tinyplug's `web` preset, for everything it links.
+# Skia for wasm32 (tinyplug's web format): CPU raster only. Uses the pinned emsdk below for Skia and, through
+# tinyplug's `web` presets, for everything it links. One argument, tinyplug's TINY_WEB_VARIANT:
+#   isolated     (default) shared memory (-pthread), into build/web/lib
+#   nonisolated  no atomics, for a page without COOP / COEP, into build/web-nonisolated/lib
+VARIANT="${1:-isolated}"
+case "$VARIANT" in
+  isolated) LIB_SUBDIR="web"; THREAD_CFLAGS='"-pthread", ' ;;
+  nonisolated) LIB_SUBDIR="web-nonisolated"; THREAD_CFLAGS="" ;;
+  *) echo "Usage: $0 [isolated|nonisolated]"; exit 1 ;;
+esac
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="$HERE/build"
 SRC_DIR="$BUILD_DIR/src"
@@ -11,7 +19,8 @@ EMSDK_DIR="$BUILD_DIR/tmp/emsdk"
 EMSDK_VERSION="6.0.12" # One toolchain for Skia and tinyplug: every object in a module must agree.
 SKIA_SRC_DIR="$SRC_DIR/skia"
 TMP_DIR="$BUILD_DIR/tmp/skia"
-WEB_LIB_DIR="$BUILD_DIR/web/lib"
+WEB_LIB_DIR="$BUILD_DIR/$LIB_SUBDIR/lib"
+OUT_NAME="${LIB_SUBDIR}_wasm32"
 
 LIBS=(
   "libskia.a"
@@ -48,7 +57,7 @@ sync_deps() {
 }
 
 generate_build_files() {
-  local output_dir="$TMP_DIR/web_wasm32"
+  local output_dir="$TMP_DIR/$OUT_NAME"
 
   ./bin/gn gen "$output_dir" --args="
     is_official_build = true
@@ -89,14 +98,14 @@ generate_build_files() {
     skia_use_angle = false
     skia_use_vulkan = false
     skia_use_metal = false
-    extra_cflags = [\"-pthread\", \"-msimd128\", \"-sSUPPORT_LONGJMP=wasm\"] # longjmp as wasm EH, as tinyplug links -fwasm-exceptions.
+    extra_cflags = [${THREAD_CFLAGS}\"-msimd128\", \"-sSUPPORT_LONGJMP=wasm\"] # longjmp as wasm EH, as tinyplug links -fwasm-exceptions.
     extra_cflags_c = [\"-Wno-error\"]
     extra_ldflags = [\"-sNODERAWFS=1\", \"-sEXIT_RUNTIME=1\", \"-sALLOW_MEMORY_GROWTH=1\"] # Build-time generators (libgrapheme) run under Node and read real files.
   "
 }
 
 build_skia() {
-  local output_dir="$TMP_DIR/web_wasm32"
+  local output_dir="$TMP_DIR/$OUT_NAME"
 
   local targets=()
   for lib in "${LIBS[@]}"; do
@@ -113,7 +122,7 @@ build_skia() {
 }
 
 move_libs() {
-  local src_dir="$TMP_DIR/web_wasm32"
+  local src_dir="$TMP_DIR/$OUT_NAME"
 
   mkdir -p "$WEB_LIB_DIR"
   for lib in "${LIBS[@]}"; do

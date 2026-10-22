@@ -22,7 +22,11 @@ function(setup_skia)
         set(SVG_LIB "libsvg.a")
     elseif(EMSCRIPTEN)
         set(SKIA_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/src/skia)
-        set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/web/lib) # build-skia-web.sh
+        if(TINY_WEB_VARIANT STREQUAL "nonisolated")
+            set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/web-nonisolated/lib) # build-skia-web.sh nonisolated
+        else()
+            set(SKIA_LIB_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build/web/lib) # build-skia-web.sh
+        endif()
 
         set(PATHOPS_LIB "libpathops.a")
         set(SKIA_LIB "libskia.a")
