@@ -98,12 +98,21 @@ function(setup_skia)
         IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKUNICODE_LIB}
         INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
     )
+
+    # skparagraph (shaping is HarfBuzz, compiled into skshaper; unicode is libgrapheme, no ICU tables)
+    add_library(skparagraph STATIC IMPORTED GLOBAL)
+    set_target_properties(skparagraph PROPERTIES
+        IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKPARAGRAPH_LIB}
+        INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+    )
     #---
 
     target_link_libraries(skia INTERFACE pathops)
     target_link_libraries(skia_svg INTERFACE skshaper)
-    target_link_libraries(skshaper INTERFACE skunicode_core skunicode_libgrapheme)
+    target_link_libraries(skshaper INTERFACE skunicode_core skunicode_libgrapheme skia)
+    target_link_libraries(skparagraph INTERFACE skshaper)
 
     add_library(tiny::skia ALIAS skia)
     add_library(tiny::skia_svg ALIAS skia_svg)
+    add_library(tiny::skparagraph ALIAS skparagraph)
 endfunction()
