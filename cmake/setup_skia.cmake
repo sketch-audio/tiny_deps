@@ -62,6 +62,10 @@ function(setup_skia)
     set_target_properties(skia PROPERTIES
         IMPORTED_LOCATION ${SKIA_LIB_DIR}/${SKIA_LIB}
         INTERFACE_INCLUDE_DIRECTORIES ${SKIA_INCLUDE_DIR}
+        # Every build here is is_debug = false (the Windows Debug one differs only in its CRT). Without this, a Debug
+        # consumer (no NDEBUG) gets SK_DEBUG from SkTypes.h, and the inline code in Skia's headers disagrees with the
+        # library: SkRefCntBase's destructor asserts on objects the library disposed of (fRefCnt was 0).
+        INTERFACE_COMPILE_DEFINITIONS SK_RELEASE
     )
 
     # Skia SVG
